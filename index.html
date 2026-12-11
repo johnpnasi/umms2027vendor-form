@@ -118,6 +118,19 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
   .ev-cell:last-child{border-bottom:none;}
   .page-head h1{font-size:32px;}
 }
+
+.terms-ov{display:none;position:fixed;inset:0;background:rgba(26,26,24,.55);z-index:1000;align-items:center;justify-content:center;padding:16px;}
+.terms-ov.open{display:flex;}
+.terms-box{background:#fff;border-radius:14px;max-width:680px;width:100%;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.25);}
+.terms-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:0.5px solid #D3D1C7;}
+.terms-head h2{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;color:#1a1a18;}
+.terms-x{background:none;border:none;font-size:26px;line-height:1;cursor:pointer;color:#5F5E5A;}
+.terms-body{padding:16px 20px;overflow-y:auto;font-size:14px;line-height:1.6;color:#2c2c2a;}
+.terms-body h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#993C1D;margin:16px 0 4px;}
+.terms-body ul{margin:0 0 0 18px;}
+.terms-body li{margin-bottom:4px;}
+.terms-foot{padding:12px 20px;border-top:0.5px solid #D3D1C7;text-align:right;}
+.terms-foot button{background:#993C1D;color:#fff;border:none;border-radius:8px;padding:9px 20px;font-size:14px;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -262,7 +275,7 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
       <div class="wf-field"><label class="wf-label">Title / role at organization <span class="req">*</span></label><input type="text" id="auth-title" placeholder="e.g. Owner, Sales Director, Brand Ambassador"/></div>
       <div class="auth-confirm-row">
         <input type="checkbox" id="auth-confirm"/>
-        <label class="auth-confirm-label" for="auth-confirm">I, <strong id="auth-name-display" style="font-weight:500;">the undersigned</strong>, confirm that I am an authorized representative of the above business and have the authority to submit this application and make commitments on its behalf. I agree to the <a href="#" style="color:#993C1D;text-decoration:none;">vendor terms</a> and <a href="#" style="color:#993C1D;text-decoration:none;">event guidelines</a>, and acknowledge that all information provided is accurate.</label>
+        <label class="auth-confirm-label" for="auth-confirm">I, <strong id="auth-name-display" style="font-weight:500;">the undersigned</strong>, confirm that I am an authorized representative of the above business and have the authority to submit this application and make commitments on its behalf. I agree to the <a href="#" onclick="openTerms(event)" style="color:#993C1D;text-decoration:underline;">vendor terms</a> and <a href="#" onclick="openTerms(event)" style="color:#993C1D;text-decoration:underline;">event guidelines</a>, and acknowledge that all information provided is accurate.</label>
       </div>
     </div>
 
@@ -289,6 +302,10 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 var SHEET_URL='https://script.google.com/macros/s/AKfycbzyP8BmPdwdLVn6g1APiGZ0fX9MhEAVHQXUJLevDQtrklmOlcu2SKXaPoG74oS7vSJu2A/exec'; // new Apps Script web app for the 2027 sheet
 var DEADLINE=new Date('2027-01-31T23:59:59');
 var vType=null,yn={};
+function openTerms(e){if(e){e.preventDefault();e.stopPropagation();}document.getElementById('terms-ov').classList.add('open');}
+function closeTerms(){document.getElementById('terms-ov').classList.remove('open');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeTerms();});
+
 
 document.getElementById('notes').addEventListener('input',function(){document.getElementById('char-count').textContent=this.value.length;});
 document.querySelectorAll('.wf-radio-pill input').forEach(function(cb){cb.addEventListener('change',function(){this.closest('.wf-radio-pill').classList.toggle('selected',this.checked);});});
@@ -434,5 +451,60 @@ function resetForm(){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 </script>
+
+<div class="terms-ov" id="terms-ov" onclick="if(event.target===this)closeTerms()">
+ <div class="terms-box" role="dialog" aria-modal="true" aria-labelledby="terms-title">
+  <div class="terms-head"><h2 id="terms-title">Vendor Terms &amp; Event Guidelines</h2><button class="terms-x" onclick="closeTerms()" aria-label="Close">&times;</button></div>
+  <div class="terms-body">
+   <p><strong>Cheers 2 Wellness</strong> &mdash; Friday, June 4, 2027 &bull; Newton White Mansion, Mitchellville, MD. Hosted by the University of Maryland Capital Region Health Foundation. By submitting an application, the vendor agrees to the following.</p>
+   <h3>1. Sales &amp; service</h3>
+   <ul>
+    <li>Wine and spirits may be sold <strong>by the glass or pour only</strong>, and must be consumed at the event.</li>
+    <li><strong>No bottle, case, or take-home sales</strong> and no carry-out of alcohol by guests.</li>
+    <li>Vendors provide their own tasting cups. A 6-foot table and two chairs are provided.</li>
+   </ul>
+   <h3>2. Maryland ABC compliance</h3>
+   <ul>
+    <li>Vendors must follow all Maryland Alcohol and Tobacco Commission and other state and local alcohol laws and rules.</li>
+    <li>Vendors must hold every required Maryland permit or license for tasting and any sales, and have them available for inspection on request.</li>
+    <li>Organizers may require proof of permits and may remove any vendor who cannot provide it.</li>
+   </ul>
+   <h3>3. Responsible service &amp; minors</h3>
+   <ul>
+    <li>Alcohol may not be served to anyone under 21 or anyone who appears intoxicated. Check identification whenever age is in doubt.</li>
+    <li>Minors may be present at or near the event. Keep alcohol away from minors, and do not allow them to handle, taste, or be handed samples.</li>
+    <li>Pour responsibly and in moderation.</li>
+   </ul>
+   <h3>4. Code of conduct</h3>
+   <ul>
+    <li>Be professional and courteous to guests, staff, other vendors, and venue personnel.</li>
+    <li>Harassment, discrimination, or disruptive behavior will not be tolerated.</li>
+    <li>Follow the direction of event organizers and venue staff at all times. Organizers may remove any vendor for violating these terms.</li>
+   </ul>
+   <h3>5. Booth &amp; venue rules</h3>
+   <ul>
+    <li>Maximum of <strong>2 representatives</strong> per vendor.</li>
+    <li><strong>No music or amplified sound</strong> at your booth.</li>
+    <li><strong>Nothing may be attached to walls</strong>, windows, doors, or fixtures (no tape, tacks, adhesives, or hanging items). Use free-standing displays only.</li>
+    <li>Do not move venue furniture or decor. Stay within your assigned space.</li>
+    <li>No open flames. Branded tablecloths, pop-ups, and signage are welcome within your space.</li>
+   </ul>
+   <h3>6. Load-in &amp; load-out</h3>
+   <ul>
+    <li>Arrive and depart at the times provided by the organizers.</li>
+    <li><strong>Take all materials, products, displays, and trash with you.</strong> Leave your space as you found it.</li>
+    <li>Organizers cannot store items and are not responsible for anything left behind.</li>
+   </ul>
+   <h3>7. Liability &amp; general</h3>
+   <ul>
+    <li>Vendors are responsible for their own products, equipment, staff, and any damage they cause to the venue. Organizers are not responsible for loss, theft, or damage to vendor property.</li>
+    <li>Vendors may be asked to provide proof of liability insurance.</li>
+    <li>Submitting an application does not guarantee a spot. Accepted vendors will be notified by the organizers, who may decline or cancel any application or change event details if needed.</li>
+    <li>The organizers may photograph or film the event, including vendor booths, for promotional use.</li>
+   </ul>
+  </div>
+  <div class="terms-foot"><button onclick="closeTerms()">Close</button></div>
+ </div>
+</div>
 </body>
 </html>
