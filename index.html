@@ -279,8 +279,9 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
       </div>
     </div>
 
+    <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true"><label>Leave this field empty <input type="text" id="hp-field" tabindex="-1" autocomplete="off"/></label></div>
     <div class="submit-area">
-      <p class="agree-txt">Maryland ABC regulations apply to all vendors. Applications are reviewed within 5 business days. Deadline: <strong>Sunday, January 31, 2027.</strong></p>
+      <p class="agree-txt">Maryland ABC regulations apply to all vendors. Deadline: <strong>Sunday, January 31, 2027.</strong></p>
       <button class="submit-btn" id="submit-btn" onclick="submitForm()">Submit application</button>
       <p class="err-msg" id="err-msg"></p>
     </div>
@@ -290,7 +291,7 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
   <div class="card success-view" id="success-view">
     <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#993C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
     <h2 class="success-title">Application received</h2>
-    <p class="success-msg">Thank you, <strong id="s-name"></strong>! We've received the application for <strong id="s-biz"></strong> and will be in touch within 5 business days.</p>
+    <p class="success-msg">Thank you, <strong id="s-name"></strong>! We've received the application for <strong id="s-biz"></strong> and will be in touch.</p>
     <p style="font-size:12px;color:#888780;margin-top:.5rem;">Submitted by <span id="s-auth" style="font-style:italic;"></span> as authorized representative.</p>
     <div class="sheets-ok" id="sheets-ok"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg> Saved to Google Sheets</div>
     <div class="sheets-err" id="sheets-err">Could not reach Google Sheets — please contact the organizer directly.</div>
@@ -302,6 +303,7 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 var SHEET_URL='https://script.google.com/macros/s/AKfycbzyP8BmPdwdLVn6g1APiGZ0fX9MhEAVHQXUJLevDQtrklmOlcu2SKXaPoG74oS7vSJu2A/exec'; // new Apps Script web app for the 2027 sheet
 var DEADLINE=new Date('2027-01-31T23:59:59');
 var vType=null,yn={};
+var LOADED_AT=Date.now();
 function openTerms(e){if(e){e.preventDefault();e.stopPropagation();}document.getElementById('terms-ov').classList.add('open');}
 function closeTerms(){document.getElementById('terms-ov').classList.remove('open');}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeTerms();});
@@ -390,7 +392,9 @@ function buildRec(){
     source:document.getElementById('source').value,
     authRepName:document.getElementById('auth-fname').value.trim()+' '+document.getElementById('auth-lname').value.trim(),
     authRepTitle:document.getElementById('auth-title').value.trim(),
-    authorizedConfirmed:'Yes'
+    authorizedConfirmed:'Yes',
+    hp:(document.getElementById('hp-field')||{value:''}).value,
+    elapsed:Date.now()-LOADED_AT
   };
 }
 
